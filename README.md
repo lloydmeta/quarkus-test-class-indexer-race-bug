@@ -7,7 +7,7 @@ Minimal Quarkus + Gradle repro for a write/read race in
 ## tl;dr
 
 * `./gradlew clean test -Pforks=1`                     ALWAYS passes (no concurrency, no race)
-* `./gradlew clean test -Pforks=16`                    flaky (observed 9 of 10 runs failing on a 12-core Apple Silicon laptop; see CI matrix for `ubuntu-latest` rate)
+* `./gradlew clean test -Pforks=16`                    flaky on Quarkus 3.36.0 (observed 9 of 10 runs failing on a 12-core Apple Silicon laptop; see CI matrix for `ubuntu-latest` rate); expected to pass on the version currently pinned, see "Versions" below
 
 The smoking gun is `forks=1` vs `forks>1`: the project itself is thirty-two
 trivial empty `@QuarkusTest` classes spread across eight `@TestProfile`s,
@@ -164,6 +164,6 @@ fix.
 
 ## Versions
 
-* Quarkus 4.0.2 (the race above was reproduced on 3.36.0 and fixed upstream in 3.37.0 by [quarkusio/quarkus#54580](https://github.com/quarkusio/quarkus/pull/54580), so `forks=16` is expected to pass on this version)
+* Quarkus 4.0.2 (the race above was reproduced on 3.36.0 and fixed upstream in 3.37.0 by [quarkusio/quarkus#54580](https://github.com/quarkusio/quarkus/pull/54580), so `forks=16` is expected to pass on this version).  The fix applies both suggestions above: atomic write and an `IllegalArgumentException` fallback in `readIndex`.  A torn read would now be recovered silently by re-indexing, so a green `forks=16` run shows that no test worker was killed, not that no torn read happened, and it would stay green if only one of the two changes regressed.
 * Java 25 (Temurin)
 * Gradle 9.9.4
