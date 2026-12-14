@@ -1,6 +1,6 @@
 plugins {
     java
-    id("io.quarkus") version "3.36.0"
+    id("io.quarkus") version "4.0.2"
 }
 
 repositories {
@@ -9,9 +9,9 @@ repositories {
 }
 
 dependencies {
-    implementation(enforcedPlatform("io.quarkus.platform:quarkus-bom:3.36.0"))
+    implementation(enforcedPlatform("io.quarkus.platform:quarkus-bom:4.0.2"))
     implementation("io.quarkus:quarkus-arc")
-    testImplementation("io.quarkus:quarkus-junit5")
+    testImplementation("io.quarkus:quarkus-junit")
 }
 
 group = "com.beachape"

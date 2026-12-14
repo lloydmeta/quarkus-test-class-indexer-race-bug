@@ -164,6 +164,6 @@ fix.
 
 ## Versions
 
-* Quarkus 3.36.0
+* Quarkus 4.0.2 (the race above was originally reproduced on 3.36.0)
 * Java 25 (Temurin)
-* Gradle 9.5.1
+* Gradle 9.9.4
