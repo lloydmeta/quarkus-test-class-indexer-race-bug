@@ -40,8 +40,8 @@ which also reports the resulting index size of ~1.9 MB) and `readIndex` once per
 [`TestBuildChainFunction.apply`][readIndex-caller] during build chain
 construction, surfaced in the stack trace below).
 
-[writeIndex]: https://github.com/quarkusio/quarkus/blob/3.36.0/test-framework/common/src/main/java/io/quarkus/test/common/TestClassIndexer.java#L52-L60
-[readIndex-caller]: https://github.com/quarkusio/quarkus/blob/3.36.0/test-framework/junit5/src/main/java/io/quarkus/test/junit/TestBuildChainFunction.java
+[writeIndex]: https://github.com/quarkusio/quarkus/blob/3.36.0/test-framework/common/src/main/java/io/quarkus/test/common/TestClassIndexer.java#L59-L67
+[readIndex-caller]: https://github.com/quarkusio/quarkus/blob/3.36.0/test-framework/junit/src/main/java/io/quarkus/test/junit/TestBuildChainFunction.java
 
 `readIndex` only catches `IOException`:
 
