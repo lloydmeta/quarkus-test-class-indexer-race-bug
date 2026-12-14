@@ -164,6 +164,6 @@ fix.
 
 ## Versions
 
-* Quarkus 4.0.2 (the race above was originally reproduced on 3.36.0)
+* Quarkus 4.0.2 (the race above was reproduced on 3.36.0 and fixed upstream in 3.37.0 by [quarkusio/quarkus#54580](https://github.com/quarkusio/quarkus/pull/54580), so `forks=16` is expected to pass on this version)
 * Java 25 (Temurin)
 * Gradle 9.9.4
